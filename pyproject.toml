@@ -1,0 +1,32 @@
+[project]
+name = "svara-talkback"
+version = "0.1.0"
+description = "A screen reader for Windows, based on NVDA, that speaks with the Svara voice"
+readme = "README.md"
+requires-python = "==3.11.*"
+# What the speech process needs. This is also what goes on a pendrive.
+dependencies = [
+    "num2words==0.5.14",
+    "numpy==2.4.6",
+    "onnxruntime==1.32.0",
+    "psutil==7.2.2",
+    "soundfile==0.14.0",
+    "soxr==1.2.0",
+    "tokenizers==0.23.3",
+]
+
+[dependency-groups]
+# Building, converting the model and testing
+dev = [
+    "markdown>=3.6",
+    "onnx>=1.17",
+    "onnx-ir>=0.1",
+    "pytest>=8",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

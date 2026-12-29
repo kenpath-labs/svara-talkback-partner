@@ -1,0 +1,41 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # The model is private, so these tests run without it.
+      - run: python -m pip install numpy==2.4.6 num2words==0.5.14
+      - run: python -m unittest discover -s tests -t . -v
+      - name: Svara TalkBack Control compiles
+        shell: cmd
+        run: app\build.cmd "%RUNNER_TEMP%\Svara TalkBack Control.exe"
+  setup:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install uv
+      # Stand-ins for the private model's code
+      - shell: powershell
+        run: |
+          $code = "models\svara-turbo-quants\onnx\code"
+          New-Item -ItemType Directory -Force $code | Out-Null
+          Set-Content "$code\engine.py" "class Engine: pass"
+          Set-Content "$code\walk.py" ""
+      - name: Setup builds the app
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File setup.ps1 -SkipModel
+          if ($LASTEXITCODE) { exit 1 }
+          foreach ($file in "Svara TalkBack Control.exe", "Svara TalkBack.lnk", "program\nvda.exe", "program\userConfig\addons\svaraReader\synthDrivers\_svara.json", "app\samples\Meera.wav") {
+            if (-not (Test-Path "SvaraTalkBack\$file")) { throw "Missing: $file" }
+          }
+      - name: Setup runs again over an existing app
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File setup.ps1 -SkipModel

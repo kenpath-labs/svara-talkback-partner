@@ -1,0 +1,23 @@
+# Secrets
+.env
+*.pem
+*.p12
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# The voice model and everything made from it: private, and over GitHub's limit of 100 MB
+/models/*
+!/models/svara-reader/
+/models/svara-reader/*
+# but the voices' typed letters and saved details are small, and are kept
+!/models/svara-reader/*.npz
+
+# Built
+/SvaraTalkBack/
+/outputs/
+*.exe
+*.zip
