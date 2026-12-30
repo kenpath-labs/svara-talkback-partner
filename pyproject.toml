@@ -27,6 +27,10 @@ dev = [
 [tool.uv]
 package = false
 
+# Lets licence scanners install only the dependencies
+[tool.setuptools]
+py-modules = []
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
