@@ -113,7 +113,7 @@ The [usecase](usecase/README.md) folder has step by step scripts for Word, Excel
 You need Windows 10 or 11 (64-bit), [uv](https://docs.astral.sh/uv/getting-started/installation/), about 8 GB of free
 space, and the Hugging Face token from Kenpath Labs. Close any other screen reader before you start the app.
 
-1. Get the code: on GitHub choose Code, Download ZIP, and extract it. Or use `git clone`.
+1. Get the code: download the ZIP from the latest release on GitHub, and extract it. Or use `git clone`.
 2. Double-click `Set up.cmd`.
 3. Notepad opens the file `.env`. Paste your token after `HF_TOKEN=`, save, and close Notepad.
 
@@ -143,6 +143,8 @@ uv run -m svara_reader.portable D:/SvaraTalkBack
 ```
 
 Only voices listed in `SHAREABLE` in `svara_reader/build.py` go along. To take every voice you have added, use `--all-voices`.
+
+The copy contains the private voice model, so ask Kenpath Labs before you give it to anyone else.
 
 On the other computer, open the folder and read `READ ME FIRST.txt`. Run the command again after a change: it copies only what is new.
 
@@ -190,4 +192,4 @@ uv run -m svara_reader.samples Name
 - Svara Turbo, the voice model, by Kenpath Labs. It is not in this repository and has its own licence.
 - Meera's recording: IndicTTS (IIT Madras), from
   [SYSPIN/LIMMITS24](https://huggingface.co/datasets/SYSPIN/LIMMITS24_target_speaker_fewshot_samples), CC BY 4.0.
-- This repository: see [the licence](LICENSE.md). It is confidential early access material until the public release.
+- This repository: Apache License 2.0, except the NVDA add-on (GPL version 2 or later) and Meera's voice (CC BY 4.0). See [the licence](LICENSE.md).
